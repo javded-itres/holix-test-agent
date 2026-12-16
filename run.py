@@ -16,6 +16,10 @@ ROOT = Path(__file__).resolve().parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from holix_test_agent.holix_path import ensure_holix_importable  # noqa: E402
+
+ensure_holix_importable()
+
 DEFAULT_TASK = "вызови framework_ping с текстом привет"
 
 
@@ -34,7 +38,7 @@ def parse_args(argv: list[str]) -> tuple[str, str]:
 
 async def run(profile: str, task: str) -> str:
     """Build the profile agent, attach the ping tool, and return the answer."""
-    from core.framework import build_agent
+    from core.framework import build_agent  # Holix checkout: core/framework.py
 
     from holix_test_agent.extension import get_agent_extension
 

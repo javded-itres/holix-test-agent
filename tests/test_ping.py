@@ -6,6 +6,14 @@ from holix_test_agent.extension import get_agent_extension
 from holix_test_agent.tool import FrameworkPingTool
 
 
+def test_holix_root_is_the_sibling_checkout() -> None:
+    from holix_test_agent.holix_path import holix_root
+
+    root = holix_root()
+    assert root is not None
+    assert (root / "core" / "tools" / "base.py").is_file()
+
+
 def test_ping_returns_pong() -> None:
     tool = FrameworkPingTool()
     assert asyncio.run(tool.execute(text="привет")) == "pong: привет"

@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
-from core.framework import BaseTool
+from holix_test_agent.holix_path import ensure_holix_importable
+
+ensure_holix_importable()
+from core.tools.base import BaseTool  # noqa: E402
 
 
 class FrameworkPingTool(BaseTool):

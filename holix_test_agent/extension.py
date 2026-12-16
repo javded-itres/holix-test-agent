@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
-from core.framework import AgentExtensionBase, SlashCommandSpec
+from holix_test_agent.holix_path import ensure_holix_importable
 
-from holix_test_agent.tool import FrameworkPingTool
+ensure_holix_importable()
+from core.extensions.agent_base import AgentExtensionBase, SlashCommandSpec  # noqa: E402
+
+from holix_test_agent.tool import FrameworkPingTool  # noqa: E402
 
 
 class TestAgentExtension(AgentExtensionBase):
