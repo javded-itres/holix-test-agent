@@ -12,6 +12,13 @@ def test_ping_returns_pong() -> None:
     assert asyncio.run(tool.execute()) == "pong"
 
 
+def test_run_script_reads_profile_and_task() -> None:
+    from run import parse_args
+
+    assert parse_args([]) == ("default", "вызови framework_ping с текстом привет")
+    assert parse_args(["--profile", "work", "привет"]) == ("work", "привет")
+
+
 def test_extension_registers_the_tool_and_command() -> None:
     class Registry:
         def __init__(self) -> None:
